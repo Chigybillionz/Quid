@@ -5,7 +5,7 @@ import nextConfig from "../../next.config";
 
 const SRC = resolve(process.cwd(), "src");
 // "quest" as a word or identifier part, but not "request" or "question".
-const OLD_NAME = /(?<![a-z])quest(?!ion)|Quest(?!ion)|QUEST(?!ION)/;
+const OLD_NAME = /(?<![a-z])quest(?!ion)|Quest(?!ion)|(?<![A-Z])QUEST(?!ION)/;
 
 function walk(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
