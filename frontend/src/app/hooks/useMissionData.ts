@@ -46,6 +46,8 @@ export type Submission = {
   date: Date;
   /** Stellar address of the hunter, required to pay this submission. */
   hunterAddress?: string;
+  /** FE-059: raw text payload (structured v1 report JSON or legacy text). */
+  payload?: string | null;
 };
 
 type MissionApiStatus = "OPEN" | "STARTED" | "PAUSED" | "COMPLETED" | "CANCELLED";
@@ -78,6 +80,7 @@ function mapSubmission(sub: SubmissionApiResponse): Submission {
     status: sub.status.toLowerCase() as SubmissionStatus,
     date: new Date(sub.createdAt),
     hunterAddress: sub.hunterAddress,
+    payload: sub.textPayload,
   };
 }
 

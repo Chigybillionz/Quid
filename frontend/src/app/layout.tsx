@@ -6,6 +6,7 @@ import { ToastProvider } from "@/context/ToastContext";
 import { getSiteUrl } from "@/lib/site-url";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import { QueryProvider } from "@/components/providers/QueryProvider";
+import { ErrorTrackingInit } from "@/components/errors/ErrorTrackingInit";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -65,6 +66,7 @@ export default function RootLayout({
       <body
         className={`${spaceGrotesk.variable} ${geistMono.variable} font-sans antialiased bg-background text-foreground brutal-grid-bg`}
       >
+        <ErrorTrackingInit />
         <QueryProvider>
           <ToastProvider>
             <WalletProvider>

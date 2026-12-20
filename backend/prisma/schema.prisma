@@ -30,6 +30,7 @@ enum SubmissionStatus {
 enum NotificationType {
   SUBMISSION_PAID
   SUBMISSION_REJECTED
+  MISSION_DEADLINE_REMINDER
 }
 
 enum NotificationChannelName {
@@ -86,6 +87,7 @@ model User {
   submissions   Submission[]
   missionDrafts MissionDraft[]
   cashouts      Cashout[]
+  savedMissions SavedMission[]
 
   @@map("users")
 }
@@ -133,12 +135,31 @@ model Mission {
   createdAt         DateTime      @default(now()) @map("created_at")
   updatedAt         DateTime      @updatedAt @map("updated_at")
 
-  owner       User         @relation(fields: [ownerAddress], references: [address])
+  owner       User           @relation(fields: [ownerAddress], references: [address])
   submissions Submission[]
+  savedBy     SavedMission[]
 
   @@index([ownerAddress])
   @@index([status, createdAt(sort: Desc)])
   @@map("missions")
+}
+
+/// FE-042: a mission a hunter saved for later. `reminderSentAt` is set once
+/// the 24-hours-before-deadline reminder has been queued, so it is sent once.
+model SavedMission {
+  id             String    @id @default(uuid()) @map("id")
+  address        String    @map("address")
+  missionId      String    @map("mission_id")
+  reminderSentAt DateTime? @map("reminder_sent_at")
+  createdAt      DateTime  @default(now()) @map("created_at")
+
+  user    User    @relation(fields: [address], references: [address], onDelete: Cascade)
+  mission Mission @relation(fields: [missionId], references: [id], onDelete: Cascade)
+
+  @@unique([address, missionId])
+  @@index([address, createdAt(sort: Desc)])
+  @@index([reminderSentAt])
+  @@map("saved_missions")
 }
 
 model MissionDraft {
