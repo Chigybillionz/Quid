@@ -1,5 +1,6 @@
 import withBundleAnalyzerPlugin from "@next/bundle-analyzer";
 import type { NextConfig } from "next";
+import createMDX from "@next/mdx";
 
 const withBundleAnalyzer =
   process.env.ANALYZE === "true"
@@ -57,6 +58,14 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // FE-086: the creator area moved from /creator/quests to /creator/missions.
+  // Permanent (308) redirects keep old links and bookmarks working.
+  async redirects() {
+    return [
+      { source: "/creator/quests", destination: "/creator/missions", permanent: true },
+      { source: "/creator/quests/:path*", destination: "/creator/missions/:path*", permanent: true },
+    ];
+  },
   // Local dev: proxy /api/* to NestJS (matches Vercel rewrites in production).
   async rewrites() {
     if (process.env.NODE_ENV !== "development") {
@@ -80,4 +89,12 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withBundleAnalyzer(nextConfig);
+// FE-093: MDX for the in-app docs (content/docs/*.mdx). Plugins are named as
+// strings so the config also works under Turbopack.
+const withMDX = createMDX({
+  options: {
+    remarkPlugins: [["remark-gfm", {}]],
+  },
+});
+
+export default withBundleAnalyzer(withMDX(nextConfig));

@@ -1,12 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AlertCircle, BriefcaseBusiness, RefreshCw, Search } from "lucide-react";
 import { EmptyState } from "@/components/ui/empty-state";
 import { SkeletonList } from "@/components/ui/skeleton-list";
-import { fetchPublicMissions, type PublicMission } from "@/lib/missions-api";
+import type { PublicMission } from "@/lib/missions-api";
+import { usePublicMissions } from "@/lib/query/missions";
 
 /** Issue #326: hunter mission board, wired to `GET /missions`. */
 
@@ -72,38 +73,21 @@ function filterToApiStatus(filter: BoardFilter): "OPEN" | "COMPLETED" | undefine
 }
 
 export default function MissionBoardPage() {
-  const [missions, setMissions] = useState<Mission[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState<BoardFilter>("all");
   const [searchQuery, setSearchQuery] = useState("");
 
-  const loadMissions = useCallback(async (activeFilter: BoardFilter) => {
-    setLoading(true);
-    setError(null);
-
-    try {
-      const apiMissions = await fetchPublicMissions({
-        status: filterToApiStatus(activeFilter),
-        sort: "newest",
-      });
-      setMissions(apiMissions.map(mapMission));
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Unable to load missions");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    // Only re-fetch when the server-side filter changes; search stays client-side.
-    const timeoutId = window.setTimeout(() => void loadMissions(filter), 0);
-    return () => window.clearTimeout(timeoutId);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filter]);
+  // FE-085: cached per filter; search stays client-side.
+  const missionsQuery = usePublicMissions({ status: filterToApiStatus(filter), sort: "newest" });
+  const missions = useMemo(() => (missionsQuery.data ?? []).map(mapMission), [missionsQuery.data]);
+  const loading = missionsQuery.isPending || missionsQuery.isFetching;
+  const error = missionsQuery.error
+    ? missionsQuery.error instanceof Error
+      ? missionsQuery.error.message
+      : "Unable to load missions"
+    : null;
 
   const handleRefresh = () => {
-    void loadMissions(filter);
+    void missionsQuery.refetch();
   };
 
   const filteredMissions = missions.filter((m) => {
@@ -173,7 +157,7 @@ export default function MissionBoardPage() {
         {/* Content Area */}
         <div className="mt-6">
           {loading ? (
-            <SkeletonList count={4} variant="quest" />
+            <SkeletonList count={4} variant="mission" />
           ) : error ? (
             <div className="flex flex-col items-center py-12 text-center">
               <AlertCircle className="mb-3 size-6 text-red-400" />
