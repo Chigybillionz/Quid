@@ -22,6 +22,8 @@ const contentSecurityPolicy = [
   "img-src 'self' data: blob: https://stellar.creit.tech https://gateway.pinata.cloud",
   `connect-src 'self' ${rpcUrl} ${horizonUrl} https://friendbot.stellar.org https://api.pinata.cloud https://gateway.pinata.cloud`,
   "font-src 'self' data:",
+  // FE-059: report video attachments stream from the IPFS gateway.
+  "media-src 'self' blob: https://gateway.pinata.cloud",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

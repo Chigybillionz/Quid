@@ -5,6 +5,8 @@ import { Submission } from "@/app/hooks/useMissionData";
 import { useState } from "react";
 import { toast } from "@/context/ToastContext";
 import { ComingSoonBadge } from "@/components/ui/coming-soon";
+import { ReportViewer, SeverityBadge } from "@/features/reports/ReportViewer";
+import { summarizeReport } from "@/features/reports/report-schema";
 
 export default function SubmissionCard({
   submission,
@@ -33,6 +35,8 @@ export default function SubmissionCard({
   approveDisabledReason?: string;
 }) {
   const [selectWinner, setSelectWinner] = useState<Record<string, boolean>>({});
+  const [showReport, setShowReport] = useState(false);
+  const summary = summarizeReport(submission.payload ?? submission.content);
   const isWinnerSelected = selectWinner[submission.id] || isApproved;
 
   const getStatusColor = (status: string) => {
@@ -95,9 +99,19 @@ export default function SubmissionCard({
                     ? submission.date.toLocaleDateString()
                     : submission.date}
                 </p>
-                <p className="text-xs md:text-sm text-gray-400 truncate">
-                  {submission.content}
+                <p className="flex items-center gap-2 text-xs md:text-sm text-gray-400 min-w-0">
+                  {summary.severity && <SeverityBadge severity={summary.severity} />}
+                  <span className="truncate">{summary.text || submission.content}</span>
                 </p>
+                <button
+                  type="button"
+                  onClick={() => setShowReport((v) => !v)}
+                  aria-expanded={showReport}
+                  aria-controls={`report-${submission.id}`}
+                  className="self-start text-xs font-bold uppercase underline"
+                >
+                  {showReport ? "Hide report" : "View report"}
+                </button>
               </div>
             </div>
             <div className="flex items-center gap-3 md:gap-4">
@@ -187,6 +201,11 @@ export default function SubmissionCard({
               </button>
             </div>
           </div>
+          {showReport && (
+            <div id={`report-${submission.id}`} className="mx-2 border-2 border-foreground bg-card p-3 md:mx-4 md:p-4">
+              <ReportViewer submissionId={submission.id} payload={submission.payload ?? null} fallbackText={submission.content} />
+            </div>
+          )}
         </div>
       </div>
     </div>

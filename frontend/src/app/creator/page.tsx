@@ -7,6 +7,7 @@ import { StatsOverview } from "@/features/creators/StatsOverview";
 import type { TokenSpend, VerifiedTestRate } from "@/features/creators/StatsOverview";
 import { CreatorMissionCard } from "@/features/creators/CreatorMissionCard";
 import { ResponsePreview } from "@/features/creators/ResponsePreview";
+import { summarizeReport, type Severity } from "@/features/reports/report-schema";
 import { DashboardSkeleton } from "@/features/creators/SkeletonLoaders";
 import {
   FirstTimeEmptyState,
@@ -66,6 +67,8 @@ interface DashboardResponsePreview {
   respondentName: string;
   missionTitle: string;
   timeSinceSubmission: string;
+  /** FE-059: severity of a structured report, when the payload is one. */
+  severity?: Severity;
   status: SubmissionStatus;
   rewardToken: string;
   createdAt: string;
@@ -217,6 +220,7 @@ type MissionSubmissions = {
     createdAt: string;
     updatedAt: string;
     hunter?: { address: string; displayName: string | null };
+    textPayload?: string | null;
   }>;
 };
 
@@ -262,6 +266,7 @@ function buildDashboardState(
           (sub.hunter?.address ? shortAddress(sub.hunter.address) : "Hunter"),
         missionTitle: mission.title,
         timeSinceSubmission: getRelativeTime(sub.createdAt),
+        severity: summarizeReport(sub.textPayload).severity,
         status: sub.status,
         rewardToken: mission.rewardToken,
         createdAt: sub.createdAt,
@@ -348,6 +353,7 @@ export default function CreatorDashboard() {
         createdAt: sub.createdAt,
         updatedAt: sub.updatedAt,
         hunter: sub.hunter,
+        textPayload: sub.textPayload,
       })),
     }));
     return buildDashboardState(missions, submissionsByMission, !submissionsFailed);
@@ -521,6 +527,7 @@ export default function CreatorDashboard() {
                       respondentName={response.respondentName}
                       missionTitle={response.missionTitle}
                       timeSinceSubmission={response.timeSinceSubmission}
+                      severity={response.severity}
                     />
                     <p className="border-t border-foreground/20 px-3 py-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
                       Status: {response.status}

@@ -8,6 +8,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { SkeletonList } from "@/components/ui/skeleton-list";
 import type { PublicMission } from "@/lib/missions-api";
 import { usePublicMissions } from "@/lib/query/missions";
+import { SaveButton } from "@/features/missions/SaveButton";
 
 /** Issue #326: hunter mission board, wired to `GET /missions`. */
 
@@ -221,9 +222,12 @@ export default function MissionBoardPage() {
                     </div>
                   </div>
                   <div className="flex flex-col gap-2 sm:items-end">
-                    <span className="text-2xl font-black text-foreground">
-                      {mission.reward}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className="text-2xl font-black text-foreground">
+                        {mission.reward}
+                      </span>
+                      <SaveButton missionId={mission.id} missionTitle={mission.title} compact />
+                    </div>
                     <Link
                       href="/hunter"
                       className="inline-flex items-center justify-center brutal-border brutal-shadow bg-primary px-4 py-2 text-xs font-bold uppercase tracking-wider text-primary-foreground hover:opacity-95"
