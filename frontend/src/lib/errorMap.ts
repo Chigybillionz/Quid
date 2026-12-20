@@ -42,13 +42,13 @@ export const QUID_ERROR_MAP: Record<QuidErrorCode, QuidErrorInfo> = {
   /** MissionFull = 3 – capacity error */
   3: {
     title: 'Mission is full',
-    description: 'The maximum number of hunters has been reached for this quest. Try a different one.',
+    description: 'The maximum number of hunters has been reached for this mission. Try a different one.',
     retryable: false,
   },
   /** AlreadySubmitted = 4 */
   4: {
     title: 'Already submitted',
-    description: 'You have already submitted feedback for this quest. Each hunter may submit once.',
+    description: 'You have already submitted feedback for this mission. Each hunter may submit once.',
     retryable: false,
   },
   /** InsufficientFunds = 5 */
@@ -84,7 +84,7 @@ export const QUID_ERROR_MAP: Record<QuidErrorCode, QuidErrorInfo> = {
   /** MissionNotOpen = 10 – submit blocked because mission is PAUSED */
   10: {
     title: 'Mission is paused',
-    description: 'The founder has paused this quest. Submissions are temporarily blocked.',
+    description: 'The founder has paused this mission. Submissions are temporarily blocked.',
     retryable: false,
   },
   /** SubmissionNotFound = 11 */
@@ -138,7 +138,7 @@ export const QUID_ERROR_MAP: Record<QuidErrorCode, QuidErrorInfo> = {
   /** HunterBanned = 19 */
   19: {
     title: 'Hunter banned',
-    description: 'This wallet is banned or muted and cannot submit feedback to this quest.',
+    description: 'This wallet is banned or muted and cannot submit feedback to this mission.',
     retryable: false,
   },
   /** ModerationRegistryNotSet = 20 */

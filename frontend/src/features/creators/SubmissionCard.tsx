@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Submission } from "@/app/hooks/useQuestData";
+import { Submission } from "@/app/hooks/useMissionData";
 import { useState } from "react";
 import { toast } from "@/context/ToastContext";
 import { ComingSoonBadge } from "@/components/ui/coming-soon";
@@ -27,7 +27,7 @@ export default function SubmissionCard({
   isPaying?: boolean;
   /** True while the reject_submission transaction is in flight (issue #321). */
   isRejecting?: boolean;
-  /** Blocks the approve CTA — wrong network, or not the quest founder. */
+  /** Blocks the approve CTA — wrong network, or not the mission founder. */
   approveDisabled?: boolean;
   /** Shown as the disabled button's tooltip. */
   approveDisabledReason?: string;
@@ -60,7 +60,7 @@ export default function SubmissionCard({
               Click this{" "}
               <span>
                 <Image
-                  src="/quest-detail/stellar-icon.png"
+                  src="/mission-detail/stellar-icon.png"
                   alt="Stellar"
                   width={16}
                   height={16}
@@ -81,7 +81,7 @@ export default function SubmissionCard({
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center text-foreground px-2 md:px-4 gap-4 md:gap-0 w-full">
             <div className="flex items-center gap-2 flex-1">
               <Image
-                src="/quest-detail/avatar-quid.png"
+                src="/mission-detail/avatar-quid.png"
                 alt={submission.user}
                 width={48}
                 height={48}
@@ -178,7 +178,7 @@ export default function SubmissionCard({
                 aria-label="Select as winner"
               >
                 <Image
-                  src="/quest-detail/stellar-icon.png"
+                  src="/mission-detail/stellar-icon.png"
                   alt="Select as winner"
                   width={32}
                   height={32}

@@ -6,14 +6,14 @@ interface ResponsePreviewProps {
   id: string;
   respondentName: string;
   respondentAvatar?: string;
-  questTitle: string;
+  missionTitle: string;
   timeSinceSubmission: string;
 }
 
 export const ResponsePreview: React.FC<ResponsePreviewProps> = ({
   respondentName,
   respondentAvatar,
-  questTitle,
+  missionTitle,
   timeSinceSubmission,
 }) => {
   return (
@@ -38,7 +38,7 @@ export const ResponsePreview: React.FC<ResponsePreviewProps> = ({
             <span className="text-foreground text-xs whitespace-nowrap flex-shrink-0">{timeSinceSubmission}</span>
           </div>
           <p className="text-foreground text-xs truncate mt-0.5">
-            {questTitle}
+            {missionTitle}
           </p>
         </div>
       </div>

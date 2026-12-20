@@ -45,7 +45,7 @@ export const HUNTER_NAV_ITEMS: readonly NavItem[] = [
 
 export const CREATOR_NAV_ITEMS: readonly NavItem[] = [
   { href: "/creator", label: "Dashboard", icon: TbLayoutDashboard },
-  { href: "/creator/quests", label: "Missions", icon: RiFileList3Line },
+  { href: "/creator/missions", label: "Missions", icon: RiFileList3Line },
   { href: "/creator/milestones", label: "Milestones", icon: RiFlagLine },
   { href: "/creator/wallet", label: "Wallet", icon: BiSolidWallet },
 ];
